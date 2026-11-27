@@ -1,0 +1,131 @@
+
+@use '../variables' as *;
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow-y: auto;
+
+  width: 320px;
+  height: 100vh;
+  padding: 30px 24px;
+  background-color: $color-white;
+
+  transform: translateX(-100%);
+  transition: transform 0.3s ease;
+
+  &.is-open {
+    transform: translateX(0);
+  }
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+  }
+
+  &__header-left, &__header-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  &__link {
+    display: block;
+    position: relative;
+    color: $text;
+    font-size: 16px;
+    font-weight: 500;
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: $color-gray;
+    }
+
+    &--active {
+      color: $color-gray;
+
+      &::before {
+        content: '';
+        position: absolute;
+        top: -5px;
+        left: -24px;
+        width: 4px;
+        height: 32px;
+        background-color: $color-turquoise;
+        border-radius: 0 4px 4px 0;
+      }
+    }
+  }
+
+  &__options {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 16px;
+
+      img {
+        width: 40px;
+        height: 40px;
+      }
+  }
+
+  &__email {
+    margin-bottom: 12px;
+    font-size: 16px;
+  }
+
+  &__number {
+    margin-bottom: 40px;
+    font-size: 24px;
+    font-weight: 700;
+  }
+
+  &__languages {
+      display: flex;
+      gap: 8px;
+
+      a {
+        font-weight: 500;
+
+        &:hover {
+          color: $color-gray;
+        }
+    }
+  }
+}
+
+@media (min-width: 1120px) {
+  .sidebar {
+    transform: translateX(0);
+  }
+}
+
+@media (max-width: 1119px) {
+  .sidebar-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 99;
+    background: rgba(0,0,0,0.4);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+
+    &.is-visible {
+      opacity: 1;
+      visibility: visible;
+    }
+  }
+}

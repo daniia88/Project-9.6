@@ -1,14 +1,49 @@
 // Every block file loads the variables it uses: @use is file-scoped
-@use '../variables' as vars;
+@use '../variables' as *;
 
-body {
-  padding: 1rem;
-  margin: 0;
-  font-family: Comic, sans-serif;
-  background-color: vars.$background;
-  color: vars.$text;
+* {
+    box-sizing: border-box;
 }
 
-h3 {
-  color: vars.$accent;
+body {
+  margin: 0;
+  font-family: $font-main;
+  font-size: 16px;
+  font-weight: 400;
+  color: $text;
+  background-color: $background;
+}
+
+button {
+  font: inherit;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+p, h1, h2, h3 {
+  margin: 0;
+}
+
+// Desktop layout
+@media (min-width: 1120px) {
+    .main {
+        margin-left: 320px;
+    }
 }

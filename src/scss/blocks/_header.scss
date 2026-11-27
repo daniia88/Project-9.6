@@ -1,0 +1,83 @@
+@use '../variables' as *;
+
+.header {
+  width: 100%;
+  background-color: $color-white;
+
+  &__container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 24px;
+    min-height: 88px;
+  }
+
+
+  &__left, &__right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  &__btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+
+    img {
+      width: 40px;
+      height: 40px;
+    }
+  }
+
+  &__logo img {
+  width: 97px;
+  height: auto;
+  }
+
+  &__divider {
+    width: 2px;
+    height: 32px;
+    background-color: $color-border;
+    border-radius: 1px;
+  }
+}
+
+//Mobile Styles
+@media (max-width: 767px) {
+  .header {
+    &__container {
+      padding: 0 16px;
+    }
+
+    &__btn--phone,
+    &__btn--chat,
+    &__btn--profile,
+    &__divider--menu,
+    &__divider--logo {
+      display: none;
+    }
+  }
+}
+
+//Tablet Styles
+@media (min-width: 768px) and (max-width: 1119px) {
+  .header {
+    &__btn--phone,
+    &__btn--chat,
+    &__btn--profile,
+    &__divider--menu {
+      display: flex;
+    }
+  }
+}
+
+//Desktop Styles 
+@media (min-width: 1120px) {
+  .header {
+    display: none;
+  }
+}

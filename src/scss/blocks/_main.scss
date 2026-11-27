@@ -1,0 +1,127 @@
+@use '../variables' as *;
+
+.main {
+  &__container {
+    padding: 24px 16px;
+  }
+
+  &__title {
+    position: relative;
+    margin-bottom: 24px;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 40px;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 4px;
+      left: -16px;
+      width: 4px;
+      height: 32px;
+      background-color: $color-turquoise;
+      border-radius: 0 4px 4px 0;
+    }
+  }
+
+  &__actions {
+    display: none;
+  }
+
+  &__nav {
+    width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  &__menu {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    width: max-content;
+  }
+
+  &__item {
+    flex-shrink: 0;
+  }
+
+  &__link {
+    display: block;
+    padding: 8px 12px;
+    color: $color-gray;
+    white-space: nowrap;
+    border: 2px solid transparent;
+    border-radius: 6px;
+
+    &:hover {
+      color: $text;
+    }
+
+    &--active {
+      background-color: $color-white;
+      border-color: $color-turquoise;
+    }
+  }
+}
+
+//Tablet version
+@media (min-width: 768px) {
+  .main {
+    &__container {
+      padding: 24px;
+    }
+
+    &__title {
+      &::before {
+        left: -24px;
+      }
+    }
+  }
+}
+
+//Desktop version
+@media (min-width: 1120px) {
+  .main {
+    &__container {
+      padding: 24px 32px;
+    }
+
+    &__title {
+      margin-bottom: 8px;
+      font-size: 28px;
+
+      &::before {
+        left: -32px;
+      }
+    }
+
+    &__actions {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 32px;
+      margin-bottom: 24px;
+      margin-top: -48px;
+    }
+
+    &__settings, &__search {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 500;
+
+      img {
+        width: 40px;
+        height: 40px;
+      }
+    }
+
+    &__menu {
+      gap: 12px;
+    }
+  }
+}

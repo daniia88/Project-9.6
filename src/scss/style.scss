@@ -1,3 +1,12 @@
 // Entry point for styles: fonts first, then one @use per block
+@use 'variables' as *;
 @use 'fonts';
 @use 'blocks/page';
+@use 'blocks/header';
+@use 'blocks/sidebar';
+@use 'blocks/main';
+@use 'blocks/about';
+@use 'blocks/brands';
+@use 'blocks/services';
+@use 'blocks/prices';
+@use 'blocks/footer';

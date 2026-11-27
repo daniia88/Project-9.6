@@ -1,0 +1,122 @@
+@use '../variables' as *;
+
+.services {
+  padding-bottom: 24px;
+
+  &__title {
+    padding: 16px;
+    margin-bottom: 16px;
+    background: linear-gradient(to right, #f8f8f8, #ffffff);
+    font-size: 16px;
+    font-weight: 400;
+    color: $color-gray;
+    text-transform: uppercase;
+  }
+
+  &__container {
+    padding: 0 16px;
+  }
+
+  &__swiper {
+    overflow: hidden;
+    padding-bottom: 40px;
+  }
+
+  &__item {
+    display: flex;
+    overflow: hidden;
+
+    img {
+      display: block;
+      width: auto;
+      object-fit: contain;
+    }
+  }
+
+  &__link {
+    display: block;
+    width: 100%;
+  }
+
+  &__button {
+    display: none;
+  }
+
+  .services__swiper .services__pagination {
+    bottom: -5px;
+  }
+}
+
+//Tablet Styles
+@media (min-width: 768px) {
+  .services {
+    &__title {
+      padding: 0 24px;
+    }
+
+    &__title {
+      padding: 16px 24px;
+    }
+    
+    &__swiper {
+      overflow: visible;
+      padding-bottom: 0;
+    }
+
+    .swiper-wrapper {
+      display: grid;
+      grid-template-columns: repeat(3,minmax(0, 1fr));
+      gap: 16px 24px;
+    }
+
+    .swiper-slide {
+      width: auto !important;
+    }
+
+    .swiper-pagination {
+      display: none;
+    }
+
+    &__item--hidden {
+      display: none;
+    }
+
+    &__button {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 24px;
+      font-weight: 500;
+
+      img {
+        width: 24px;
+        height: 24px;
+      }
+    }
+  }
+
+  .services .services__item--hidden {
+    display: none;
+  }
+
+  .services.is-expanded .services__item--hidden {
+    display: flex;
+  }
+}
+
+//Desktop Styles
+@media (min-width: 1024px) {
+  .services {
+    &__container {
+      padding: 0 32px;
+    }
+
+    &__title {
+      padding: 16px 32px;
+    }
+
+    .swiper-wrapper {
+      grid-template-columns: repeat(4,minmax(0, 1fr));
+    }
+  }
+}

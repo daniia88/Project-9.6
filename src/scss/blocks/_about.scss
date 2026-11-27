@@ -1,0 +1,100 @@
+@use '../variables' as *;
+
+.about {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 0 16px 24px;
+
+  &__content {
+    flex: 1;
+  }
+
+  &__text {
+    margin-bottom: 16px;
+    font-size: 14px;
+    line-height: 20px;
+
+    &--tablet,&--pc {
+      display: none;
+    }
+  }
+
+  &.is-expanded {
+    .about__text--tablet,
+    .about__text--pc {
+      display: block;
+    }
+  }
+
+  &__button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+    font-weight: 500;
+  }
+
+  &__arrow {
+    width: 24px;
+    height: 24px;
+  }
+
+  &__image {
+    width: 100%;
+
+    img {
+      width: 100%;
+      height: auto;
+      border-radius: 6px;
+    }
+  }
+}
+
+//Tablet Styles
+@media (min-width: 768px) {
+  .about {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 32px;
+    padding: 16px 24px 32px;
+
+    &__content {
+      flex: 1;
+    }
+
+    &__text {
+      &--tablet {
+        display: block;
+      }
+    }
+
+    &.is-expanded {
+      .about__text--pc {
+        display: block;
+      }
+    }
+
+    &__image {
+      flex: 1;
+    }
+  }
+}
+
+//Desktop Styles
+@media (min-width: 1120px) {
+  .about {
+    gap: 36px;
+    padding: 16px 32px 40px;
+
+    &__text {
+      &--pc {
+        display: block;
+      }
+    }
+
+    &__button {
+      display: none;
+    }
+  }
+}

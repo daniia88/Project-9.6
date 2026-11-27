@@ -1,0 +1,181 @@
+@use '../variables' as *;
+
+.prices {
+  padding-bottom: 24px;
+
+  &__title {
+    padding: 16px;
+    margin-bottom: 16px;
+    background: linear-gradient(to right, #f8f8f8, #ffffff);
+    color: $color-gray;
+    font-size: 16px;
+    font-weight: 400;
+    text-transform: uppercase;
+  }
+
+  &__container {
+    padding: 0 16px;
+  }
+
+  &__header {
+    display: none;
+  }
+
+  &__swiper {
+    overflow: hidden;
+    padding-bottom: 28px;
+  }
+
+  &__item {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 12px;
+    min-height: 200px;
+    padding: 16px;
+    background-color: $color-white;
+    border-radius: 6px;
+    border: 1px solid $color-border;
+  }
+
+  &__services {
+    grid-column: 1 / -1;
+  }
+
+  &__price, 
+  &__time {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  &__label {
+    color: $color-gray;
+    font-size: 14px;
+  }
+
+  &__order {
+    position: absolute;
+    right: 16px;
+    bottom: 16px;
+
+    img {
+      width: 119px;
+      height: auto;
+    }
+  }
+
+  &__description--content {
+    display: none;
+  }
+
+  &__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+    margin-bottom: 30px;
+    font-weight: 500;
+
+    span {
+      color: $accent;
+      font-size: 27.5px;
+    }
+  }
+
+  .prices__swiper .prices__pagination {
+    bottom: -4px;
+  }
+}
+
+//Tablet Styles
+@media (min-width: 768px) {
+  .prices {
+    &__container {
+      padding: 0 24px;
+    }
+
+    &__header {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 100px 100px 120px;
+      align-items: center;
+      gap: 16px;
+      padding: 0 16px 12px;
+      color: $color-gray;
+      font-size: 14px;
+    }
+
+    &__swiper {
+      overflow: visible;
+      padding-bottom: 0;
+    }
+
+    .swiper-wrapper {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .swiper-slide {
+      width: 100% !important;
+    }
+
+    .swiper-pagination {
+      display: none;
+    }
+
+    &__swiper &__item {
+      display: grid;
+      grid-template-columns: minmax(0,1fr) 100px 100px 120px;
+      align-items: center;
+      gap: 16px;
+      min-height: 64px;
+      padding: 12px 16px;
+      background-color: $color-white;
+      border: none;
+      border-bottom: 1px solid $color-border;
+    }
+
+    &__services {
+      grid-column: auto;
+    }
+
+    &__services,
+    &__price, 
+    &__time {
+      display: block;
+    }
+
+    &__label {
+      display: none;
+    }
+
+    &__order {
+      position: static;
+      justify-self: end;
+    }
+
+    &__description {
+      max-width: 450px;
+      margin-top: 24px;
+    }
+
+    &__description--content {
+      display: block;
+    }
+
+    &__link {
+      margin-bottom: 70px;
+    }
+  }
+}
+
+@media (min-width: 1120px) {
+  .prices {
+    &__container {
+      padding: 0 32px;
+    }
+    &__link {
+      margin-bottom: 70px;
+    }
+  }
+}
